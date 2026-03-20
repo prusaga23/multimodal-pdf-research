@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Vector Database for storing document embeddings
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Python / FastAPI Vision-Inference Service (ColPali)
+  vision-inference:
+    build:
+      context: ./services/vision-inference
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      # Set CUDA related flags or environment variables as needed
+      # - NVIDIA_VISIBLE_DEVICES=all
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    # For GPU usage, uncomment below if Docker is setup with NVIDIA Container Toolkit
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Node.js / TypeScript LangGraph Orchestrator
+  orchestrator:
+    build:
+      context: ./services/orchestrator
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - VISION_SERVICE_URL=http://vision-inference:8000
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_TRACING=true
+      - LANGSMITH_PROJECT=vision-scientist-agent
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - vision-inference
+
+  # Next.js Web Dashboard
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - ORCHESTRATOR_URL=http://orchestrator:3001
+    depends_on:
+      - orchestrator
+
+volumes:
+  qdrant_data:

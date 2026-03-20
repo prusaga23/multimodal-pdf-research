@@ -1,0 +1,10 @@
+{
+  "name": "vision-scientist-agent",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "shared/*"
+  ]
+}
