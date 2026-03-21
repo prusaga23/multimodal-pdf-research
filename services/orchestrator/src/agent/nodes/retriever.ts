@@ -1,10 +1,14 @@
 import { AgentState } from "../state";
 import { VisionServiceRetriever } from "../../services/vision-retriever";
-
-const retrieverService = new VisionServiceRetriever();
+import { MockDocumentRetriever } from "../../services/mock-retriever";
 
 export const retrieverNode = async (state: AgentState): Promise<Partial<AgentState>> => {
   console.log("--- [NODE: RETRIEVER] Fetching visual documents ---");
+
+  // Determine which retriever to use dynamically
+  const retrieverService = process.env.MOCK_MODE === "true" 
+    ? new MockDocumentRetriever() 
+    : new VisionServiceRetriever();
 
   try {
     const pages = await retrieverService.search(state.query, 3);

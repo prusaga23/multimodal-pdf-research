@@ -40,6 +40,9 @@ Thumbs.db
 data/pdfs/*
 !data/pdfs/.gitkeep
 
+# Local Qdrant storage
+services/vision-inference/qdrant_storage/
+
 # IDEs
 .vscode/
 .idea/

@@ -1,6 +1,7 @@
 import { AgentState } from "../state";
 import { z } from "zod";
 import { getLLM } from "../llm-factory";
+import { HumanMessage } from "@langchain/core/messages";
 
 const graderLLM = getLLM(0);
 
@@ -22,14 +23,13 @@ export const graderNode = async (state: AgentState): Promise<Partial<AgentState>
     name: "visual_relevance_grader",
   });
 
-  // Construct message with images for Claude
+  // Construct multimodal content
   const content: any[] = [
     { type: "text", text: `Does the following set of images contain the necessary information to answer this query: "${state.query}"?` }
   ];
 
   for (const page of state.retrievedPages) {
-    // Format the base64 string properly for LangChain Anthropic
-    // Base64 from ColPali is usually "data:image/jpeg;base64,..."
+    // Format the base64 string properly
     const base64Data = page.base64.split(",")[1] || page.base64;
     
     content.push({
@@ -41,7 +41,9 @@ export const graderNode = async (state: AgentState): Promise<Partial<AgentState>
   }
 
   try {
-    const result = await llmWithTool.invoke(content);
+    // Wrap in a HumanMessage for compatibility across LLM providers
+    const message = new HumanMessage({ content });
+    const result = await llmWithTool.invoke([message]);
     
     return {
       isRelevant: result.isRelevant,

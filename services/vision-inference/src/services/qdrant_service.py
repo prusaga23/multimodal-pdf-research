@@ -20,7 +20,12 @@ class QdrantService:
     """Connects to Qdrant, ensures the target collection exists, and upserts/searches pages."""
 
     def __init__(self):
-        self.client = QdrantClient(url=settings.qdrant_url)
+        if settings.qdrant_url == ":memory:":
+            self.client = QdrantClient(location=":memory:")
+        elif settings.qdrant_url == "local":
+            self.client = QdrantClient(path="./qdrant_storage")
+        else:
+            self.client = QdrantClient(url=settings.qdrant_url)
         self.collection_name = settings.collection_name
         # On startup we lazily create the collection so local/dev runs work without manual setup.
         self._ensure_collection_exists()

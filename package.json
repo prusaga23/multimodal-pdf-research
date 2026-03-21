@@ -2,6 +2,9 @@
   "name": "multimodal-pdf-research",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "test": "npm run test --workspace=services/orchestrator"
+  },
   "workspaces": [
     "apps/*",
     "services/*",

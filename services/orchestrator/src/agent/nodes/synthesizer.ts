@@ -1,5 +1,6 @@
 import { AgentState } from "../state";
 import { getLLM } from "../llm-factory";
+import { HumanMessage } from "@langchain/core/messages";
 
 const llm = getLLM(0.2);
 
@@ -30,7 +31,9 @@ export const synthesizerNode = async (state: AgentState): Promise<Partial<AgentS
     });
   }
 
-  const response = await llm.invoke(content);
+  // Wrap in a HumanMessage for compatibility
+  const message = new HumanMessage({ content });
+  const response = await llm.invoke([message]);
 
   return {
     finalAnswer: response.content.toString(),

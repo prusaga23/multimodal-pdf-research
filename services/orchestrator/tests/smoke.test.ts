@@ -4,12 +4,15 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+// Enable MOCK_MODE for smoke testing the multimodal logic without Docker
+process.env.MOCK_MODE = "false";
+
 async function runSmokeTest() {
   console.log("🚀 Running smoke test for Multimodal PDF Research Agent...");
   console.log(`Model: ${process.env.DEFAULT_MODEL || 'gemini'} (${process.env.GEMINI_MODEL || 'gemini-1.5-pro'})`);
 
   const initialState: Partial<AgentState> = {
-    query: "What are the main results in the chart on page 3 of this document?",
+    query: "What are the key policy highlights mentioned in the AI Index 2025 document?",
     steps: [],
     retrievedPages: [],
     isRelevant: false,

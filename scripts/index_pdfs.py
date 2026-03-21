@@ -53,6 +53,7 @@ def index_pdfs():
                 files = {"file": (filename, f, "application/pdf")}
                 data = {"document_id": document_id}
                 
+                print(f"  Starting PDF-to-image conversion and embedding...")
                 response = requests.post(EMBED_ENDPOINT, files=files, data=data)
                 
                 if response.status_code == 200:
@@ -73,6 +74,3 @@ def index_pdfs():
 
     print(f"\n--- Indexing Complete ---")
     print(f"Successfully indexed {success_count} out of {len(pdf_files)} PDFs.")
-
-if __name__ == "__main__":
-    index_pdfs()
