@@ -1,4 +1,4 @@
-import { AgentState } from "@multimodal-pdf/types";
+import { AgentState } from "../state";
 import { z } from "zod";
 import { getLLM } from "../llm-factory";
 

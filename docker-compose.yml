@@ -46,10 +46,15 @@ services:
     environment:
       - VISION_SERVICE_URL=http://vision-inference:8000
       - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
-      - LANGSMITH_TRACING=true
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-false}
       - LANGSMITH_PROJECT=multimodal-pdf-research
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-3-5-sonnet-20240620}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-pro}
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-gemini}
     depends_on:
       - vision-inference
 

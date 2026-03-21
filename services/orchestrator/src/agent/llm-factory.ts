@@ -1,6 +1,6 @@
 import { ChatOpenAI } from "@langchain/openai";
 import { ChatAnthropic } from "@langchain/anthropic";
-import { ChatGoogleGenAI } from "@langchain/google-genai";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { env } from "../config/env";
 import { BaseChatModel } from "@langchain/core/language_models/chat_models";
 
@@ -8,20 +8,20 @@ export function getLLM(temperature: number = 0): BaseChatModel {
   switch (env.DEFAULT_MODEL) {
     case "openai":
       return new ChatOpenAI({
-        modelName: "gpt-4o",
+        modelName: env.OPENAI_MODEL,
         temperature,
         openAIApiKey: env.OPENAI_API_KEY,
       });
     case "anthropic":
       return new ChatAnthropic({
-        modelName: "claude-3-5-sonnet-20240620",
+        modelName: env.ANTHROPIC_MODEL,
         temperature,
         anthropicApiKey: env.ANTHROPIC_API_KEY,
       });
     case "gemini":
     default:
-      return new ChatGoogleGenAI({
-        modelName: "gemini-1.5-pro",
+      return new ChatGoogleGenerativeAI({
+        modelName: env.GEMINI_MODEL,
         temperature,
         apiKey: env.GOOGLE_API_KEY,
       });

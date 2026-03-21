@@ -1,31 +1,42 @@
-import { StateGraphArgs } from "@langchain/langgraph";
-import { AgentState, Base64Image } from "@multimodal-pdf/types";
+import { Annotation } from "@langchain/langgraph";
+import { Base64Image } from "@multimodal-pdf/types";
 
 /**
- * Defines the LangGraph State channels.
- * We tell LangGraph how to manage the state at each step (e.g., overriding or appending).
+ * Defines the LangGraph State using the new Annotation API.
  */
-export const graphState: StateGraphArgs<AgentState>["channels"] = {
-  query: {
-    value: (x: string, y: string) => y ?? x,
+export const AgentStateAnnotation = Annotation.Root({
+  /** The original user intent */
+  query: Annotation<string>({
+    reducer: (x, y) => y ?? x,
     default: () => "",
-  },
-  steps: {
-    // Append new steps to the existing array
-    value: (x: string[], y: string[]) => x.concat(y ?? []),
+  }),
+  
+  /** An array of research steps taken */
+  steps: Annotation<string[]>({
+    reducer: (x, y) => x.concat(y ?? []),
     default: () => [],
-  },
-  retrievedPages: {
-    // We override retrieved pages on each retrieval step
-    value: (x: Base64Image[], y: Base64Image[]) => y ?? x,
+  }),
+  
+  /** An array of base64 images/metadata from ColPali */
+  retrievedPages: Annotation<Base64Image[]>({
+    reducer: (x, y) => y ?? x,
     default: () => [],
-  },
-  isRelevant: {
-    value: (x: boolean, y: boolean) => y ?? x,
+  }),
+  
+  /** A boolean flag from the Grader node determining relevance */
+  isRelevant: Annotation<boolean>({
+    reducer: (x, y) => y ?? x,
     default: () => false,
-  },
-  finalAnswer: {
-    value: (x: string | null, y: string | null) => y ?? x,
+  }),
+  
+  /** The synthesized final response */
+  finalAnswer: Annotation<string | null>({
+    reducer: (x, y) => y ?? x,
     default: () => null,
-  },
-};
+  }),
+});
+
+/**
+ * Type derived from the Annotation for use in node functions.
+ */
+export type AgentState = typeof AgentStateAnnotation.State;
