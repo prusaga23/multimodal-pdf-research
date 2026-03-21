@@ -1,12 +1,7 @@
-import { AgentState } from "@vision-scientist/types";
-import { ChatOpenAI } from "@langchain/openai";
-import { env } from "../../config/env";
+import { AgentState } from "@multimodal-pdf/types";
+import { getLLM } from "../llm-factory";
 
-const llm = new ChatOpenAI({
-  modelName: "gpt-4o",
-  temperature: 0.2,
-  openAIApiKey: env.OPENAI_API_KEY,
-});
+const llm = getLLM(0.2);
 
 export const synthesizerNode = async (state: AgentState): Promise<Partial<AgentState>> => {
   console.log("--- [NODE: SYNTHESIZER] Generating final multimodal report ---");

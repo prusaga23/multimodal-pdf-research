@@ -1,5 +1,5 @@
 import { StateGraph, START, END } from "@langchain/langgraph";
-import { AgentState } from "@vision-scientist/types";
+import { AgentState } from "@multimodal-pdf/types";
 import { graphState } from "./state";
 import { plannerNode } from "./nodes/planner";
 import { retrieverNode } from "./nodes/retriever";

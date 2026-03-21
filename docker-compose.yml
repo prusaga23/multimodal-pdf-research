@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Vector Database for storing document embeddings
   qdrant:
@@ -49,7 +47,7 @@ services:
       - VISION_SERVICE_URL=http://vision-inference:8000
       - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
       - LANGSMITH_TRACING=true
-      - LANGSMITH_PROJECT=vision-scientist-agent
+      - LANGSMITH_PROJECT=multimodal-pdf-research
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     depends_on:

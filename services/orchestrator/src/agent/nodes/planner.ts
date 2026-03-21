@@ -1,13 +1,7 @@
-import { AgentState } from "@vision-scientist/types";
-import { ChatOpenAI } from "@langchain/openai";
-import { env } from "../../config/env";
-import { z } from "zod";
+import { AgentState } from "@multimodal-pdf/types";
+import { getLLM } from "../llm-factory";
 
-const llm = new ChatOpenAI({
-  modelName: "gpt-4o",
-  temperature: 0,
-  openAIApiKey: env.OPENAI_API_KEY,
-});
+const llm = getLLM(0);
 
 export const plannerNode = async (state: AgentState): Promise<Partial<AgentState>> => {
   console.log("--- [NODE: PLANNER] Break down the query ---");

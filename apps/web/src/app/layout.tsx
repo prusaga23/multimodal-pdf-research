@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Vision Scientist Agent",
+  title: "Multimodal PDF Research",
   description: "Agentic Multimodal RAG with ColPali",
 };
 

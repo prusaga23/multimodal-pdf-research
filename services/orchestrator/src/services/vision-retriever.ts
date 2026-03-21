@@ -1,4 +1,4 @@
-import { Base64Image, VisionSearchRequest, VisionSearchResponseSchema } from "@vision-scientist/types";
+import { Base64Image, VisionSearchRequest, VisionSearchResponseSchema } from "@multimodal-pdf/types";
 import { IDocumentRetriever } from "../interfaces/retriever";
 import { env } from "../config/env";
 

@@ -1,5 +1,5 @@
 import { StateGraphArgs } from "@langchain/langgraph";
-import { AgentState, Base64Image } from "@vision-scientist/types";
+import { AgentState, Base64Image } from "@multimodal-pdf/types";
 
 /**
  * Defines the LangGraph State channels.

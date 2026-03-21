@@ -1,4 +1,4 @@
-import { Base64Image } from "@vision-scientist/types";
+import { Base64Image } from "@multimodal-pdf/types";
 
 /**
  * Interface for Dependency Injection of the Retriever component.

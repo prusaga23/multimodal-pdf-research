@@ -77,7 +77,7 @@ export default function ChatDashboard() {
           <div className="p-2 bg-primary rounded-lg">
             <BrainCircuit className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight">Vision Scientist</h1>
+          <h1 className="text-xl font-bold tracking-tight">Multimodal PDF Research</h1>
         </div>
         <div className="flex items-center gap-4">
           <span className="px-3 py-1 text-xs font-medium text-green-700 bg-green-100 rounded-full">
@@ -158,7 +158,7 @@ export default function ChatDashboard() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ask Vision Scientist about your document..."
+            placeholder="Ask Multimodal PDF Research about your document..."
             className="w-full pl-6 pr-16 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
           <button

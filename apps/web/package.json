@@ -1,5 +1,5 @@
 {
-  "name": "@vision-scientist/web",
+  "name": "@multimodal-pdf/web",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -9,11 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@vision-scientist/types": "*",
+    "@multimodal-pdf/types": "*",
     "lucide-react": "^0.395.0",
-    "next": "15.0.0-rc.0",
-    "react": "19.0.0-rc-f9947a02-20240523",
-    "react-dom": "19.0.0-rc-f9947a02-20240523",
+    "next": "14.2.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.3.0",
     "framer-motion": "^11.2.10",

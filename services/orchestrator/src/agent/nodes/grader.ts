@@ -1,13 +1,8 @@
-import { AgentState } from "@vision-scientist/types";
-import { ChatAnthropic } from "@langchain/anthropic";
+import { AgentState } from "@multimodal-pdf/types";
 import { z } from "zod";
-import { env } from "../../config/env";
+import { getLLM } from "../llm-factory";
 
-const graderLLM = new ChatAnthropic({
-  modelName: "claude-3-5-sonnet-20240620",
-  temperature: 0,
-  anthropicApiKey: env.ANTHROPIC_API_KEY,
-});
+const graderLLM = getLLM(0);
 
 // Zod schema for structured output grading
 const GraderSchema = z.object({

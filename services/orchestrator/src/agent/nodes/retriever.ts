@@ -1,4 +1,4 @@
-import { AgentState } from "@vision-scientist/types";
+import { AgentState } from "@multimodal-pdf/types";
 import { VisionServiceRetriever } from "../../services/vision-retriever";
 
 const retrieverService = new VisionServiceRetriever();

@@ -2,14 +2,14 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import { env } from "./config/env";
 import { visionAgent } from "./agent/graph";
-import { AgentState } from "@vision-scientist/types";
+import { AgentState } from "@multimodal-pdf/types";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 app.get("/health", (req: Request, res: Response) => {
-  res.json({ status: "ok", service: "Vision Scientist Orchestrator" });
+  res.json({ status: "ok", service: "Multimodal PDF Research Orchestrator" });
 });
 
 /**
