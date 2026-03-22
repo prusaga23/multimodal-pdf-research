@@ -33,7 +33,7 @@ def index_pdfs():
             print(f"Error: Vision service is not responding correctly ({health.status_code}). Is it running?")
             return
     except requests.exceptions.ConnectionError:
-        print("Error: Could not connect to the Vision service. Please ensure it is running (e.g., via docker-compose up).")
+        print("Error: Could not connect to the Vision service. Please ensure it is running.")
         return
 
     success_count = 0
@@ -48,13 +48,12 @@ def index_pdfs():
         
         try:
             with open(pdf_path, "rb") as f:
-                # We use the 'files' parameter to upload the file as multipart/form-data
-                # and 'data' for the form fields
                 files = {"file": (filename, f, "application/pdf")}
                 data = {"document_id": document_id}
                 
                 print(f"  Starting PDF-to-image conversion and embedding...")
-                response = requests.post(EMBED_ENDPOINT, files=files, data=data)
+                # Increase timeout for large PDF processing
+                response = requests.post(EMBED_ENDPOINT, files=files, data=data, timeout=600)
                 
                 if response.status_code == 200:
                     result = response.json()
@@ -74,3 +73,6 @@ def index_pdfs():
 
     print(f"\n--- Indexing Complete ---")
     print(f"Successfully indexed {success_count} out of {len(pdf_files)} PDFs.")
+
+if __name__ == "__main__":
+    index_pdfs()

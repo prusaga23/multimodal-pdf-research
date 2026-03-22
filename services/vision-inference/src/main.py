@@ -1,6 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 from typing import Any, Dict
+import os
 
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Depends
 from fastapi.middleware.cors import CORSMiddleware
@@ -22,11 +23,13 @@ qdrant_service: QdrantService | None = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global colpali_service, qdrant_service
+    print("--- STARTING LIFESPAN ---")
     logger.info("Initializing services on startup...")
     # Initialize services
     colpali_service = ColPaliService()
     qdrant_service = QdrantService()
     logger.info("Services initialized.")
+
     yield
     # Cleanup on shutdown (if any)
     logger.info("Shutting down services...")
