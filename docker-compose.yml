@@ -22,19 +22,19 @@ services:
       - "8000:8000"
     environment:
       - QDRANT_URL=http://qdrant:6333
+      - USE_GPU=${USE_GPU:-true}
       # Set CUDA related flags or environment variables as needed
       # - NVIDIA_VISIBLE_DEVICES=all
     depends_on:
       qdrant:
         condition: service_healthy
-    # For GPU usage, uncomment below if Docker is setup with NVIDIA Container Toolkit
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: 1
-    #           capabilities: [gpu]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
   # Node.js / TypeScript LangGraph Orchestrator
   orchestrator:
