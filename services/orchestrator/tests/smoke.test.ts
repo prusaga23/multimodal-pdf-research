@@ -12,7 +12,7 @@ async function runSmokeTest() {
   console.log(`Model: ${process.env.DEFAULT_MODEL || 'gemini'} (${process.env.GEMINI_MODEL || 'gemini-1.5-pro'})`);
 
   const initialState: Partial<AgentState> = {
-    query: "What are the key AI policy highlights mentioned in this document?",
+    query: "What are the main highlights of ConocoPhillips' AIM presentation regarding their 10-year plan?",
     steps: [],
     retrievedPages: [],
     isRelevant: false,
